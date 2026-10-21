@@ -1,0 +1,2 @@
+### What seems convenient about the ThemeData object? What seems complicated about it?
+ThemeData seems convenient because you can set the styles throughout the page in one place and it's easier change the styles from one place in the future. it is slightly more complicated because the properties and setting names are fairly new to me for example seedColor. additionally because it is set in one place if you accidently set part of your code to a certain style you would have to go through that part of the code to figure out where you wrote the code to set it to that style.
