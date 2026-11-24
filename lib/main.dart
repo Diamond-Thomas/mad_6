@@ -24,16 +24,19 @@ class MyApp extends StatelessWidget {
 
      home: Builder(
       builder: (context) {
-        return Scaffold(
-          body: Center(
-            child: Text(
-              destination.name,
-              style: Theme.of(context).textTheme.displayLarge,
-            ),
-          ),
-        );
+        final List<Destination> d = [
+          Destination(name: "Home", icon: Icons.home),
+          Destination(name: "Explore", icon: Icons.explore),
+          Destination(name: "Bookings", icon: Icons.book),
+          Destination(name: "Profile", icon: Icons.person),
+        ];
+        final width = MediaQuery.sizeOf(context).width;
+        if (width < 600) {
+          return MobileLayout(destinations: d);
+        }
+        return DesktopLayout(destinations: d);
       },
-      ),
+    ),
        
     );
   }
@@ -49,6 +52,7 @@ final IconData icon;
     required this.icon,
   });
 }
+
 
 final destination = Destination(
     name: 'California',
@@ -69,5 +73,80 @@ final bool isPremium;
   });
 }
 
+class MobileLayout extends StatelessWidget{
+ 
+ final List<Destination> destinations;
+
+  const MobileLayout({
+    super.key,
+    required this.destinations,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> navItems = [];
+    for (Destination destination in destinations) {
+      navItems.add(
+        Expanded(
+          child: ListTile(
+            leading: Icon(destination.icon),
+            title: Text(destination.name),
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+    bottomNavigationBar: BottomAppBar(
+    child: Row(
+      children: navItems,
+    ),
+    ),
+    );
+}
+
+}
+
+class DesktopLayout extends StatelessWidget{
+   
+ final List<Destination> destinations;
+ 
+  const DesktopLayout({
+    super.key,
+    required this.destinations,
+  });
+  @override
+  Widget build(BuildContext context) {
+
+     List<Widget> navItems = [];
+     for (Destination destination in destinations) {
+     navItems.add(
+     ListTile(
+      leading: Icon(destination.icon),
+      title: Text(destination.name),
+    ),
+  );
+     }
+
+
+  return Scaffold(
+    body: Row(
+  children: [
+    SizedBox(
+      width: 200,
+      child: Column(
+        children: navItems,
+      ),
+    ),
+    Expanded(
+      child: Center(
+        child: Text("Content Area"),
+      ),
+    ),
+  ],
+    ),
+  );
+
+  }
+}
 
 
