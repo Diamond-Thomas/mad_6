@@ -17,7 +17,10 @@ class MyApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
         textTheme: TextTheme(
-          displayLarge: GoogleFonts.aguafinaScript(fontSize: 30,color: Colors.blue),
+          displayLarge: GoogleFonts.aguafinaScript(
+            fontSize: 30,
+            color: Colors.blue,
+          ),
           titleLarge: GoogleFonts.roboto(fontSize: 20, color: Colors.purple),
           bodyMedium: GoogleFonts.aldrich(fontSize: 15, color: Colors.pink),
         ),
@@ -143,13 +146,13 @@ class DealDashboard extends StatelessWidget {
       title: "South Padre Island, Texas",
       price: 600.0,
       description: "Affordable lodging, free fireworks events, and low-cost nature attractions like the Birding & Nature Center",
-      isPremium: true,
+      isPremium: false,
     ),
     TravelDeal(
       title: "South Padre Island, Texas",
       price: 600.0,
       description: "Affordable lodging, free fireworks events, and low-cost nature attractions like the Birding & Nature Center",
-      isPremium: true,
+      isPremium: false,
     ),
     TravelDeal(
       title: "South Padre Island, Texas",
@@ -174,12 +177,11 @@ class DealDashboard extends StatelessWidget {
               .map((deal) => DealCard(deal: deal))
               .toList();
 
-
           if (constraints.maxWidth > 500) {
             return GridView.count(
               crossAxisCount: 2,
               padding: const EdgeInsets.all(8.0),
-              children: dealCards, 
+              children: dealCards,
             );
           } else {
             return ListView(
@@ -200,15 +202,31 @@ class DealCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    final containterCard = Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(deal.title, style: Theme.of(context).textTheme.titleLarge),
-          Text("\$${deal.price.toStringAsFixed(2)}", style: Theme.of(context).textTheme.bodyMedium),
+          Text(
+            "\$${deal.price.toStringAsFixed(2)}",
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
           Text(deal.description),
         ],
       ),
     );
+
+    if (deal.isPremium) {
+      return Theme(
+        data: Theme.of(context).copyWith(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.deepOrange,
+            brightness: Brightness.dark,
+          ),
+        ),
+        child: containterCard,
+      );
+    }
+    return containterCard;
   }
 }
